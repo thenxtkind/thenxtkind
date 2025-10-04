@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* Typography Scale - Mobile First */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+  --text-7xl: 4.5rem;    /* 72px */
+  --text-8xl: 6rem;     /* 96px */
+  
+  /* Line Heights */
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  
+  /* Spacing Scale */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4rem;     /* 64px */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --shadow-box: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  --top-shadow: 0 0 5px #333;
+  --bg-eden: url('/eden.png');
+}
+
+/* Force light theme regardless of system preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+}
+
+/* Cross-browser compatibility and smooth scrolling */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-league-spartan), 'League Spartan', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: var(--leading-normal);
+  font-size: var(--text-base);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Responsive Typography System */
+@layer components {
+  .card {
+    @apply m-2 rounded-2xl shadow-[0_7px_14px_#EAEAEA] border border-[#F1F1F1] bg-[#FFFF] max-w-xs w-full;
+  }
+  
+  /* Main Font Sizes - Responsive */
+  .text-responsive-xs {
+    font-size: var(--text-xs);
+    line-height: var(--leading-tight);
+  }
+  
+  .text-responsive-sm {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+  
+  .text-responsive-base {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+  
+  .text-responsive-lg {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+  
+  .text-responsive-xl {
+    font-size: var(--text-xl);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* Heading Sizes - Responsive */
+  .heading-responsive-1 {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: var(--leading-tight);
+    font-weight: 800;
+  }
+  
+  .heading-responsive-2 {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    line-height: var(--leading-tight);
+    font-weight: 700;
+  }
+  
+  .heading-responsive-3 {
+    font-size: clamp(1.25rem, 3vw, 2.25rem);
+    line-height: var(--leading-normal);
+    font-weight: 600;
+  }
+  
+  .heading-responsive-4 {
+    font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+    line-height: var(--leading-normal);
+    font-weight: 600;
+  }
+  
+  /* Subheading Sizes */
+  .subheading-responsive {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: var(--leading-relaxed);
+    font-weight: 500;
+  }
+  
+  /* Body Text Sizes */
+  .body-responsive {
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    line-height: var(--leading-relaxed);
+    font-weight: 400;
+  }
+  
+  .body-responsive-lg {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: var(--leading-relaxed);
+    font-weight: 400;
+  }
+}
+
+/* League Spartan for all headings with fallbacks */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-league-spartan), 'League Spartan', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-display: swap;
+  margin: 0;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: var(--leading-tight);
+}
+
+h2 {
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: var(--leading-tight);
+}
+
+h3 {
+  font-weight: 600;
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  line-height: var(--leading-normal);
+}
+
+h4 {
+  font-weight: 600;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  line-height: var(--leading-normal);
+}
+
+h5, h6 {
+  font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: var(--leading-normal);
+}
+
+/* Responsive Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Aspect Ratio Utilities */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+/* Container Queries for better responsive design */
+@container (min-width: 320px) {
+  .container-responsive {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@container (min-width: 768px) {
+  .container-responsive {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@container (min-width: 1024px) {
+  .container-responsive {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Cross-browser compatibility fixes */
+@supports not (aspect-ratio: 1) {
+  .aspect-square::before {
+    content: '';
+    display: block;
+    padding-top: 100%;
+  }
+  
+  .aspect-video::before {
+    content: '';
+    display: block;
+    padding-top: 56.25%;
+  }
+}
+
+/* Print styles */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
